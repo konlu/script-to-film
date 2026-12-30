@@ -1,0 +1,8 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><title>渲染 · __NAME__</title><style>
+body{margin:0;background:#12141a;color:#e9e4d8;font:16px/1.7 "Microsoft YaHei","PingFang SC",sans-serif}main{max-width:960px;margin:28px auto;padding:0 20px}h1{font-size:22px;margin:0 0 14px}
+canvas{width:100%;height:auto;display:block;border-radius:8px;background:#000}.tr{height:8px;background:#2a2e38;border-radius:4px;margin:16px 0 10px;overflow:hidden}#bar{height:100%;width:0;background:#f0b64f}
+button,#dl{font:600 17px/1 inherit;font-family:inherit;padding:14px 26px;border:0;border-radius:8px;background:#f0b64f;color:#1b1406;cursor:pointer;text-decoration:none;display:inline-block;margin:10px 10px 0 0}button:focus-visible,#dl:focus-visible{outline:3px solid #fff}#any{background:#3a3f4c;color:#e9e4d8}[hidden]{display:none!important}
+#st{font-size:18px}.bad{color:#ff8a70}.ok{color:#8fd694}small{color:#a9a599;display:block}</style>
+<main><h1>__NAME__</h1><canvas id="c" width="1920" height="1080"></canvas><div class="tr"><div id="bar"></div></div><div id="st" role="status">正在准备…</div><small id="ck"></small><small id="gpu"></small><button id="go" hidden>开始渲染</button><button id="any" hidden>仍然渲染</button><a id="dl" hidden>保存视频</a></main>
+<script>window.onerror=(m,s,l,c)=>{window.ERR=window.ERR||m+" 行"+l+":"+c;const e=document.getElementById('st');if(e)e.textContent='出错了：'+window.ERR+'。请截图发给我。'}</script>
+__JS__</html>

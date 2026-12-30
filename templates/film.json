@@ -1,0 +1,15 @@
+{
+ "rules": 2,
+ "name": "__NAME__",
+ "duration": 4.8,
+ "bpm": 100, "beat0": 0,
+ "audio": "",
+ "images": {},
+ "thread": {"what": "", "shots": [], "change": ""},
+ "shots": [
+  {"id": 1, "t": 0, "d": 2.4, "sub": "把这里换成第一句", "hl": "第一句", "make": "code", "look": "空台子上一盏灯", "move": "灯从左走到右", "why": "占位", "peak": true, "band": 0.8,
+   "plan": {"place": "空台子", "front": "左下角一截虚的桌沿", "mid": "一盏灯", "back": "暗下去的墙和雾", "light": "灯自己发的暖黄光，低位", "change": "灯走过去，右边那面墙从看不见到被照亮", "parts": ["代码:灯", "代码:桌沿"]}},
+  {"id": 2, "t": 2.4, "d": 2.4, "sub": "把这里换成第二句", "make": "code", "look": "海面和一个大字", "move": "字落下，海面起伏", "why": "占位", "wow": true, "ink": "dark",
+   "plan": {"place": "海面", "front": "近处一道浪头", "mid": "毛笔大字“落”", "back": "看不到边的海", "light": "天光，从正上方来，偏冷", "change": "空的海面上砸下一个大字，浪往两边让", "parts": ["代码:海", "代码:大字"]}}
+ ]
+}

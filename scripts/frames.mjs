@@ -1,0 +1,9 @@
+// 逐帧检查：真的把每一帧都算一遍（只算不画，很快），查报错和坏数（NaN）。单独用：node frames.mjs <渲染.html>；qa.mjs 会自动跑
+import{open}from'./browser.mjs';import path from'path';
+const STUB=`(()=>{let bad='';const num=(n,a)=>{for(const v of a)if(typeof v=='number'&&!Number.isFinite(v)){bad=bad||n;return}};
+ const c=CanvasRenderingContext2D.prototype,keep=/^(create|get|measureText|isPoint|save|restore)/;for(const n of Object.getOwnPropertyNames(c)){const d=Object.getOwnPropertyDescriptor(c,n);if(typeof d.value=='function'&&n!='constructor'){const f=d.value;c[n]=keep.test(n)||/^(translate|scale|rotate|transform|setTransform|resetTransform)$/.test(n)?function(...a){num('画布 '+n,a);return f.apply(this,a)}:function(...a){num('画布 '+n,a)}}else if(d.set&&/^(globalAlpha|lineWidth|shadowBlur|shadowOffset)/.test(n))Object.defineProperty(c,n,{...d,set(v){num('画布 '+n,[+v]);d.set.call(this,v)}})}
+ const g=WebGL2RenderingContext.prototype;for(const n of Object.getOwnPropertyNames(g)){if(/^uniform\\d/.test(n)){g[n]=function(l,...a){for(const v of a)num('着色器参数',typeof v=='number'?[v]:v)}}else if(/^(drawArrays|texImage2D|finish|clear)$/.test(n))g[n]=()=>{}}
+ window.SWEEP=(a,b)=>{const out=[];for(let n=a;n<b;n++){bad='';try{seek(n/FPS)}catch(e){bad=e.message||String(e)}if(bad)out.push([n,bad])}return out}})()`;
+export async function sweep(p,total,w=0,J=1){await p.ev(STUB);const out=[],e=Math.round(total*(w+1)/J);for(let a=Math.round(total*w/J);a<e;a+=150)out.push(...await p.ev(`SWEEP(${a},${Math.min(e,a+150)})`));return out}
+if(process.argv[1]&&path.basename(process.argv[1])=='frames.mjs'){const t0=Date.now(),p=await open(process.argv[2],'sc=.1');let r,n;try{n=await p.ev('Math.round(DURATION*FPS)');r=await sweep(p,n)}finally{await p.close()}
+ for(const[f,m]of r.slice(0,40))console.log(`错误  第 ${f} 帧（${(f/30).toFixed(2)} 秒）：${m}`);console.log(`逐帧检查 ${n} 帧，${r.length} 帧有问题（${(Date.now()-t0)/1000|0} 秒）`);process.exit(r.length?1:0)}
